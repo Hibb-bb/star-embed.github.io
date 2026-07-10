@@ -5,13 +5,13 @@ document.addEventListener('DOMContentLoaded', function() {
     // Load header into the header container
     // Calculate the path to header.html based on current location
     const currentPath = window.location.pathname;
-    let headerPath = '/star-embed.github.io/header.html';
+    let headerPath = '/header.html';
     
     // If we're in a subdirectory, adjust the path
     if (currentPath.includes('/static/')) {
-        headerPath = '/star-embed.github.io/header.html';
+        headerPath = '/header.html';
     } else if (currentPath.includes('/')) {
-        headerPath = '/star-embed.github.io/header.html';
+        headerPath = '/header.html';
     }
     
     fetch(headerPath)
