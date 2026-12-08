@@ -5,7 +5,8 @@
         "name": "Hand-crafted Features",
         "size": "-",
         "date": "-",
-        "type": "baseline"
+        "type": "baseline",
+        "order": 10
       },
       "clustering": {
         "kmeans": {
@@ -52,7 +53,8 @@
         "size": "8M",
         "date": "[03-2024]",
         "type": "tsfm",
-        "link": "https://huggingface.co/amazon/chronos-t5-tiny"
+        "link": "https://huggingface.co/amazon/chronos-t5-tiny",
+        "order": 20
       },
       "clustering": {
         "kmeans": {
@@ -99,7 +101,8 @@
         "size": "9M",
         "date": "[12-2024]",
         "type": "tsfm",
-        "link": "https://huggingface.co/amazon/chronos-bolt-tiny"
+        "link": "https://huggingface.co/amazon/chronos-bolt-tiny",
+        "order": 30
       },
       "clustering": {
         "kmeans": {
@@ -146,7 +149,8 @@
         "size": "14M",
         "date": "[02-2024]",
         "type": "tsfm",
-        "link": "https://huggingface.co/amazon/moirai-small"
+        "link": "https://huggingface.co/amazon/moirai-small",
+        "order": 40
       },
       "clustering": {
         "kmeans": {
@@ -193,7 +197,8 @@
         "size": "0.66M",
         "date": "[05-2022]",
         "type": "tsfm",
-        "link": "https://huggingface.co/astromer"
+        "link": "https://huggingface.co/astromer",
+        "order": 50
       },
       "clustering": {
         "kmeans": {
@@ -240,7 +245,8 @@
         "size": "5.4M",
         "date": "[02-2025]",
         "type": "tsfm",
-        "link": "https://huggingface.co/astromer"
+        "link": "https://huggingface.co/astromer",
+        "order": 60
       },
       "clustering": {
         "kmeans": {
@@ -286,7 +292,8 @@
         "name": "Random Embeddings",
         "size": "-",
         "date": "-",
-        "type": "baseline"
+        "type": "baseline",
+        "order": 70
       },
       "clustering": {
         "kmeans": {

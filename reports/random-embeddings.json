@@ -1,0 +1,47 @@
+{
+  "info": {
+    "name": "Random Embeddings",
+    "size": "-",
+    "date": "-",
+    "type": "baseline",
+    "order": 70
+  },
+  "clustering": {
+    "kmeans": {
+      "nmi": "0.0003",
+      "ari": "0.0",
+      "f1": "9.71"
+    },
+    "ward": {
+      "nmi": "0.0003",
+      "ari": "0.0004",
+      "f1": "11.2"
+    }
+  },
+  "classification": {
+    "mlp": {
+      "accuracy": "33.8",
+      "recall": "14.6",
+      "precision": "13.7",
+      "f1": "9.6"
+    },
+    "knn": {
+      "accuracy": "64.8",
+      "recall": "14.0",
+      "precision": "12.0",
+      "f1": "12.0"
+    },
+    "logistic": {
+      "accuracy": "9.4",
+      "recall": "12.8",
+      "precision": "14.4",
+      "f1": "7.6"
+    },
+    "rf": {
+      "accuracy": "67.6",
+      "recall": "14.3",
+      "precision": "9.7",
+      "f1": "11.5"
+    }
+  }
+}

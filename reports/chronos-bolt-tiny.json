@@ -1,0 +1,48 @@
+{
+  "info": {
+    "name": "Chronos-Bolt-tiny",
+    "size": "9M",
+    "date": "[12-2024]",
+    "type": "tsfm",
+    "link": "https://huggingface.co/amazon/chronos-bolt-tiny",
+    "order": 30
+  },
+  "clustering": {
+    "kmeans": {
+      "nmi": "0.2134",
+      "ari": "0.1245",
+      "f1": "31.36"
+    },
+    "ward": {
+      "nmi": "0.2273",
+      "ari": "0.1553",
+      "f1": "36.62"
+    }
+  },
+  "classification": {
+    "mlp": {
+      "accuracy": "75.0",
+      "recall": "71.6",
+      "precision": "56.9",
+      "f1": "61.2"
+    },
+    "knn": {
+      "accuracy": "80.7",
+      "recall": "54.2",
+      "precision": "64.7",
+      "f1": "57.0"
+    },
+    "logistic": {
+      "accuracy": "70.9",
+      "recall": "67.6",
+      "precision": "54.9",
+      "f1": "58.0"
+    },
+    "rf": {
+      "accuracy": "82.7",
+      "recall": "54.8",
+      "precision": "70.5",
+      "f1": "58.2"
+    }
+  }
+}

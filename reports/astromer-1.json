@@ -1,0 +1,48 @@
+{
+  "info": {
+    "name": "Astromer-1",
+    "size": "0.66M",
+    "date": "[05-2022]",
+    "type": "tsfm",
+    "link": "https://huggingface.co/astromer",
+    "order": 50
+  },
+  "clustering": {
+    "kmeans": {
+      "nmi": "0.0041",
+      "ari": "0.0022",
+      "f1": "16.59"
+    },
+    "ward": {
+      "nmi": "0.0041",
+      "ari": "0.0001",
+      "f1": "16.52"
+    }
+  },
+  "classification": {
+    "mlp": {
+      "accuracy": "45.9",
+      "recall": "16.2",
+      "precision": "14.3",
+      "f1": "13.4"
+    },
+    "knn": {
+      "accuracy": "64.4",
+      "recall": "13.1",
+      "precision": "13.0",
+      "f1": "12.2"
+    },
+    "logistic": {
+      "accuracy": "0.73",
+      "recall": "16.5",
+      "precision": "14.7",
+      "f1": "7.2"
+    },
+    "rf": {
+      "accuracy": "67.6",
+      "recall": "14.3",
+      "precision": "14.4",
+      "f1": "11.5"
+    }
+  }
+}

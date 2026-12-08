@@ -1,0 +1,48 @@
+{
+  "info": {
+    "name": "Moirai-small",
+    "size": "14M",
+    "date": "[02-2024]",
+    "type": "tsfm",
+    "link": "https://huggingface.co/amazon/moirai-small",
+    "order": 40
+  },
+  "clustering": {
+    "kmeans": {
+      "nmi": "0.1724",
+      "ari": "0.0978",
+      "f1": "28.16"
+    },
+    "ward": {
+      "nmi": "0.1476",
+      "ari": "0.0828",
+      "f1": "26.12"
+    }
+  },
+  "classification": {
+    "mlp": {
+      "accuracy": "71.1",
+      "recall": "69.4",
+      "precision": "56.5",
+      "f1": "59.2"
+    },
+    "knn": {
+      "accuracy": "80.9",
+      "recall": "50.9",
+      "precision": "66.2",
+      "f1": "55.4"
+    },
+    "logistic": {
+      "accuracy": "70.5",
+      "recall": "68.0",
+      "precision": "54.4",
+      "f1": "57.9"
+    },
+    "rf": {
+      "accuracy": "82.2",
+      "recall": "51.2",
+      "precision": "70.6",
+      "f1": "55.4"
+    }
+  }
+}

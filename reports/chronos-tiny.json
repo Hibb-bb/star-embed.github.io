@@ -1,0 +1,48 @@
+{
+  "info": {
+    "name": "Chronos-tiny",
+    "size": "8M",
+    "date": "[03-2024]",
+    "type": "tsfm",
+    "link": "https://huggingface.co/amazon/chronos-t5-tiny",
+    "order": 20
+  },
+  "clustering": {
+    "kmeans": {
+      "nmi": "0.2432",
+      "ari": "0.159",
+      "f1": "34.1"
+    },
+    "ward": {
+      "nmi": "0.189",
+      "ari": "0.1217",
+      "f1": "36.71"
+    }
+  },
+  "classification": {
+    "mlp": {
+      "accuracy": "77.5",
+      "recall": "76.0",
+      "precision": "59.4",
+      "f1": "64.5"
+    },
+    "knn": {
+      "accuracy": "85.7",
+      "recall": "62.3",
+      "precision": "79.9",
+      "f1": "67.2"
+    },
+    "logistic": {
+      "accuracy": "75.0",
+      "recall": "73.0",
+      "precision": "57.5",
+      "f1": "61.7"
+    },
+    "rf": {
+      "accuracy": "86.3",
+      "recall": "59.9",
+      "precision": "77.1",
+      "f1": "64.0"
+    }
+  }
+}
