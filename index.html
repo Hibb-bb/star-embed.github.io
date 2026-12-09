@@ -1,217 +1,410 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <title>StarEmbed</title>
+    <script src="https://kit.fontawesome.com/f8ddf9854a.js" crossorigin="anonymous"></script>
     <meta charset="utf-8">
+    <meta name="description"
+          content="Benchmarking Time Series Foundation Models on Astronomical Observations of Variable Starts">
+    <meta name="keywords" content="Light curve analysis, time series foundation model, time series evaluation, astrophysics data analysis.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>StarEmbed: Benchmarking Time Series Foundation Models on Astronomical Observations of Variable Stars</title>
-    <meta name="description" content="StarEmbed is the first benchmark to test modern time series foundation models on astronomical observations of variable stars">
-    <link rel="icon" href="/static/images/star_logos/milky2.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/css/site.css">
+    <title> StarEmbed: Benchmarking Time Series Foundation Models on 
+      <br>
+      Astronomical Observations of Variable Starts</title>
+
+    <link rel="icon" href="/static/images/star_logos/milky2.jpg"> 
+
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/bulma.min.css">
+    <link rel="stylesheet" href="/static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="/static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="/static/css/index.css">
+    <script src="https://kit.fontawesome.com/fff5b27ec1.js" crossorigin="anonymous"></script>
+    <!-- <script src="https://kit.fontawesome.com/eaf1856e6f.js" crossorigin="anonymous"></script> -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script defer src="/static/js/fontawesome.all.min.js"></script>
+    <script src="/static/js/bulma-carousel.min.js"></script>
+    <script src="/static/js/bulma-slider.min.js"></script>
+    <script src="/static/js/index.js"></script>
     <script src="/static/js/header-loader.js"></script>
-    <style>
-      .hero { padding: 4rem 0 2.5rem 0; text-align: center; }
-      .hero .display { font-size: clamp(2.6rem, 7vw, 4.2rem); }
-      .hero .subtitle {
-        font-family: var(--serif);
-        font-style: italic;
-        font-weight: 400;
-        font-size: clamp(1.1rem, 2.6vw, 1.45rem);
-        color: var(--ink-soft);
-        max-width: 46rem;
-        margin: 0 auto 1.75rem auto;
-        line-height: 1.5;
-      }
-      .authors { font-size: 0.95rem; color: var(--ink-soft); max-width: 44rem; margin: 0 auto; }
-      .authors a { color: var(--ink-soft); }
-      .authors a:hover { color: var(--accent); }
-      .corresponding { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
-      .corresponding a { color: var(--muted); }
-      .hero-links { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 2rem; }
-      .diagram-panel { margin: 2.5rem 0; }
-      .contrib-list { list-style: none; padding: 0; margin: 0; }
-      .contrib-list li { padding: 0.9rem 0; border-bottom: 1px solid var(--hairline-soft); }
-      .contrib-list li:last-child { border-bottom: none; }
-      .news-item { display: flex; gap: 1.5rem; padding: 0.9rem 0; border-bottom: 1px solid var(--hairline-soft); }
-      .news-item:last-child { border-bottom: none; }
-      .news-date {
-        font-family: var(--mono);
-        font-size: 0.72rem;
-        letter-spacing: 0.05em;
-        color: var(--muted);
-        white-space: nowrap;
-        padding-top: 0.25rem;
-        min-width: 5.2rem;
-      }
-      .news-text { color: var(--ink-soft); }
-      .bibtex-wrap { position: relative; }
-      .copy-btn {
-        position: absolute; top: 0.75rem; right: 0.75rem;
-        font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.05em;
-        padding: 0.3rem 0.8rem; border: 1px solid var(--hairline); border-radius: 999px;
-        background: var(--bg); color: var(--muted); cursor: pointer;
-      }
-      .copy-btn:hover { border-color: var(--accent); color: var(--ink); }
-    </style>
+    
   </head>
-  <body data-nav="home">
+  <body>
+
+    <!-- Header will be loaded here -->
     <div id="header-container"></div>
 
-    <!-- Hero -->
-    <section class="hero">
-      <div class="wrap">
-        <div class="kicker">ICML 2026 · Outstanding Paper Award, AI4Physics Workshop</div>
-        <h1 class="display">StarEmbed</h1>
-        <p class="subtitle">Benchmarking Time Series Foundation Models on Astronomical Observations of Variable Stars</p>
-        <div class="authors">
-          <a href="https://mrweijianli.github.io/">Weijian Li</a>,
-          <a href="https://wormyu.github.io/">Hong-Yu Chen†</a>,
-          <a href="https://www.nabeelr.com/">Nabeel Rehemtulla†</a>,
-          <a href="https://dev-ved30.github.io/">Ved G. Shah</a>,
-          <a href="https://seojininus.github.io/">Dongho Kim</a>,
-          <a href="https://hibb-bb.github.io/">Dennis Wu</a>,
-          <a href="https://qinjielin-nu.github.io/">Qinjie Lin</a>,
-          <a href="https://www.amillerastro.com/">Adam A. Miller</a>,
-          <a href="https://magics.cs.northwestern.edu/index.html">Han Liu</a>
-        </div>
-        <div class="corresponding">
-          †Corresponding:
-          <a href="mailto:charlie.chen@u.northwestern.edu">charlie.chen@u.northwestern.edu</a>,
-          <a href="mailto:nabeelr@u.northwestern.edu">nabeelr@u.northwestern.edu</a>
-        </div>
-        <div class="hero-links">
-          <a class="btn-link primary" href="https://arxiv.org/abs/2510.06200" target="_blank">arXiv</a>
-          <a class="btn-link" href="https://huggingface.co/datasets/123anonymous123/StarEmbed" target="_blank">🤗 Dataset</a>
-          <a class="btn-link" href="https://github.com/skai-institute/StarEmbed" target="_blank">Code</a>
-          <a class="btn-link" href="/leaderboard.html">Leaderboard</a>
-          <a class="btn-link" href="/interactive.html">Explorer</a>
-          <a class="btn-link" href="https://skai-institute.org/" target="_blank">SkAI Institute</a>
+    <section class="hero" style="background-color: #ffffff;">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 class="title is-1 publication-title is-bold">
+                <img src="/static/images/star_logos/milky2.jpg" style="width:1em;vertical-align: middle" alt="Logo"/>
+                <span class="mmmu" style="vertical-align: middle">StarEmbed</span>
+              </h1>
+              <h2 class="subtitle is-3 publication-subtitle">
+                Benchmarking Time Series Foundation Models on Astronomical Observations of Variable Stars              </h2>
+              <div class="is-size-5 publication-authors">
+                <!-- Weijian Li, Hong-Yu Chen, Qinjie Lin, Nabeel Rehemtulla, Ved G. Shah, Dennis Wu, Adam A. Miller, Han Liu  -->
+                <span class="author-block">
+                  <a href="https://mrweijianli.github.io/" style="text-decoration: none; color: inherit;">Weijian Li</a>,
+                </span>
+                <span class="author-block">
+                  <a href="https://wormyu.github.io/" style="text-decoration: none; color: inherit;">Hong-Yu Chen†</a>,
+                </span>
+                <span class="author-block">
+                  <a href="https://www.nabeelr.com/" style="text-decoration: none; color: inherit;">Nabeel Rehemtulla†</a>,
+                </span>
+                <span class="author-block">
+                  <a href="https://dev-ved30.github.io/" style="text-decoration: none; color: inherit;">Ved G. Shah</a>,
+                </span>
+                <span class="author-block">
+                  <a href="https://seojininus.github.io/" style="text-decoration: none; color: inherit;">Dongho Kim</a>,
+                </span>
+                <span class="author-block">
+                  <a href="https://hibb-bb.github.io/" style="text-decoration: none; color: inherit;">Dennis Wu</a>,
+                </span>
+                <span class="author-block">
+                  <a href="https://qinjielin-nu.github.io/" style="text-decoration: none; color: inherit;">Qinjie Lin</a>,
+                </span>
+                <!-- <br> -->
+                <span class="author-block">
+                  <a href="https://www.amillerastro.com/" style="text-decoration: none; color: inherit;">Adam A. Miller</a>,
+                </span>
+                <span class="author-block">
+                  <a href="https://magics.cs.northwestern.edu/index.html" style="text-decoration: none; color: inherit;">Han Liu</a>,
+                </span>
+              </div>
+              <br>
+              <!-- <div class="is-size-5 publication-authors">
+                <span class="author-block"><b>Team</b></span>
+              </div> -->
+              <!-- <br> -->
+              <div class="is-size-5 publication-authors">
+                <!-- <span class="author-block">*Core Contributors</span><br> -->
+                <span class="author-block">†Corresponding to:</span>
+                <span class="author-block"><a href="mailto:charlie.chen@u.northwestern.edu">charlie.chen@u.northwestern.edu</a>,</span>
+                <span class="author-block"><a href="mailto:nabeelr@u.northwestern.edu">nabeelr@u.northwestern.edu</a>,</span>
+                <!-- <span class="author-block"><a href="mailto:wenhuchen@uwaterloo.ca">wenhuchen@uwaterloo.ca</a></span> -->
+              </div>
+
+              <div class="column has-text-centered">
+                <div class="publication-links">
+                  <span class="link-block">
+                    <a href="https://arxiv.org/abs/2510.06200" class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <i class="fas fa-file-pdf"></i>
+                      </span>
+                      <span>arXiv</span>
+                    </a>
+                  </span>
+                  <span class="link-block">
+                    <a href="https://huggingface.co/datasets/123anonymous123/StarEmbed" class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon" style="font-size:18px">🤗</span>
+                      <span>Dataset</span>
+                    </a>
+                  </span>
+                  <!-- <span class="link-block">
+                    <a href="https://huggingface.co/datasets/MMMU/MMMU" class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon" style="font-size:18px">🤗</span>
+                      <span>MMMU</span>
+                    </a>
+                  </span> -->
+                  <span class="link-block">
+                    <a href="https://github.com/skai-institute/StarEmbed" class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <i class="fab fa-github"></i>
+                      </span>
+                      <span>Code</span>
+                    </a>
+                  </span>
+                  <span class="link-block">
+                    <a href="leaderboard.html" class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon has-text-white">
+                        <i class="fa-solid fa-trophy"></i>
+                      </span>
+                      <span>Leaderboard</span>
+                    </a>
+                  </span>
+                  <!-- <span class="link-block">
+                    <a href="https://eval.ai/web/challenges/challenge-page/2179/overview" class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon has-text-white">
+                        <i class="fa-solid fa-medal"></i>
+                      </span>
+                      <span>EvalAI</span>
+                    </a>
+                  </span> -->
+                  <span class="link-block">
+                    <a href="https://skai-institute.org/" class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon has-text-white">
+                        <i class="fa-solid fa-globe"></i>
+                      </span>
+                      <span>SkAI Institute</span>
+                    </a>
+                  </span>
+                  <span class="link-block">
+                    <a href="#examples" class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon has-text-white">
+                        <i class="fa-solid fa-book"></i>
+                      </span>
+                      <span>Examples</span>
+                    </a>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+    
+    <!-- Diagram Section -->
+    
+    <!-- <section style="background-color: #ffffff; padding: 2rem 0;">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <img src="/static/images/diagram.svg" alt="StarEmbed Diagram" style="max-width: 100%; height: auto; margin: 2rem 0;">
+          </div>
+        </div>
+      </div>
+    </section> -->
 
-    <!-- Overview -->
-    <section>
-      <div class="wrap-narrow">
-        <hr class="rule" style="margin-top: 1rem;">
-        <div class="kicker">Overview</div>
-        <h2 class="section-title">The first benchmark for TSFMs on astronomical data</h2>
-        <div class="prose">
-          <p>
-            StarEmbed is <strong>the first <a href="/leaderboard.html">benchmark</a> to test modern
-            time series foundation models (TSFMs) on astronomical data</strong>. The ultimate goal of
-            this project is to explore the potential of TSFMs in astronomical data analysis. These
-            models are powerful tools trained on massive datasets, but until now they have never been
-            evaluated on stellar light curves in a systematic way. For evaluation, we compare these
-            models to traditional astrophysics methods that extract light-curve features on
-            (1) embedding quality, (2) light-curve classification, and (3) <a href="/ood-detection.html">out-of-distribution detection</a>.
+    <!-- Main Content Section - Overview (Default) -->
+    <section id="overview-section" style="background-color: #ffffff; margin-top:0em">
+      <div class="container py-lg-8 gx-lg-8 gx-xl-12 py-md-4">
+        <div class="container">
+          <div class="content" style="max-width: 800px; margin: 0 auto;">
+            <h2 style="font-size: 2.75em; margin-top: 0em; font-weight: 600;">Overview</h2>
+            <p class="lead fs-lg">
+                StarEmbed is <strong>the first 
+                                  <a class="nav-link" href="leaderboard.html" style="font-size: 1em; color: rgb(0, 102, 255);" >benchmark</a>
+                   to test modern time series foundation models (TSFMs) on astronomical</strong>  data.</strong> 
+                The ultimate goal of this project is to explore the potential of TSFMs in astronomical data analysis.
+                These models are powerful tools trained on massive datasets, but until now they have never been evaluated on stellar light curves in a systematic way.
+                For evaluation, we compare these models to traditional astrophysics methods that extracts light curve features on (1) embedding quality, (2) light curve classification, and (3) out-of-distribution detection.
+            </p>
+            <div class="columns is-centered">
+              <div class="column has-text-centered">
+                <img src="/static/images/diagram.svg" alt="StarEmbed Diagram" style="max-width: 100%; height: auto; margin: 2rem 0;">
+              </div>
+            </div>
+    
+
+            <blockquote>
+              <section>
+                <h4 class="display-7 mb-3" style="margin-top: 0.5em;">Contributions:</h4>
+                <ul>
+                  <li><strong>Benchmarking.</strong> StarEmbed is the first benchmark to test modern time series foundation models (TSFMs) on astronomical data.</li>
+                  <li><strong>Open Source.</strong> We publish a comprehensive evaluation framework and a large-scale dataset for benchmarking TSFMs on astronomical data.</li>
+                  <li><strong>Multidisciplinary.</strong> This project is done by a collaboration between the Astronomy and Computer Science departments at Northwestern University, promoting AI4Science in Astronomy.</li>
+                </ul>
+    </section>
+            </blockquote>
+    <hr style="margin-top: 1em; margin-bottom: 1em; width: 160%; margin-left: auto; margin-right: auto;">
+
+
+            <!-- <div class="pt-10">
+              <h2 class="fs-16 text-uppercase text-line text-primary mb-3">What is StarEmbed?</h2>
+              <h4 style="font-size: 1.375em; font-weight: 400; line-height: 1.8em;">
+                StarEmbed is <strong>the first benchmark to test modern time series foundation models (TSFMs) on astronomical data.</strong> These models are powerful tools trained on massive datasets, but until now they have never been evaluated on stellar light curves—the brightness measurements of stars—which are huge in scale and come with unique challenges like irregular timing and noisy measurements.
+              </h4>
+
+              <h2 class="fs-16 text-uppercase text-line text-primary mb-3" style="margin-top: 3em;">WHY DO WE CARE?</h2>
+              <h4 style="font-size: 1.375em; font-weight: 400; line-height: 1.8em;">
+                Foundation models present novel capabilities for astronomical data analysis that are poorly understood. Nonetheless, they are being deployed at scale across various domains, and their potential for transforming astronomy research is immense.
+              </h4>
+            </div> -->
+
+
+
+
+
+
+
+
+            
+            <!-- News Section -->
+            <div style="margin-top: 4em;">
+              <h2 style="font-size: 2.75em; font-weight: 600;">News</h2>
+              <div style="margin-top: 2em;">
+                <p style="font-size: 1.25em; line-height: 1.7; margin-bottom: 1.5em;">
+                  🏆 <strong>[Jul 2026]</strong>
+                  <br>
+                  StarEmbed received an <strong>Outstanding Paper Award</strong> 🏆 at the ICML 2026 Workshop on AI for Physics (AI4Physics)! Hong-yu and Dongho accepted the award at the ceremony — thank you to the organizers for this honor! 🎉
+                </p>
+                <p style="font-size: 1.25em; line-height: 1.7; margin-bottom: 1.5em;">
+                  🎉 <strong>[May 2026]</strong>
+                  <br>
+                  StarEmbed is accepted to ICML 2026! We will be presenting a poster—everyone is welcome to come chat.
+                </p>
+                <p style="font-size: 1.25em; line-height: 1.7; margin-bottom: 1.5em;">
+                  🎉 <strong>[Oct 2025]</strong>
+                  <br>
+                  StarEmbed I. is released on arXiv!!!</a>
+                </p>
+                <p style="font-size: 1.25em; line-height: 1.7; margin-bottom: 1.5em;">
+                  🎉 <strong>[Oct 2025]</strong>
+                  <br>
+                  Nabeel presented “StarEmbed: Benchmarking time-series foundation models on unified datasets of variable star
+                  light curves” at SkAI’s <a href="https://skai-institute.org/get-involved/events/"> Works in Progress series</a>
+                </p>
+                <p style="font-size: 1.25em; line-height: 1.7; margin-bottom: 1.5em;">
+                  🎉 <strong>[Oct 2025]</strong>
+                  <br>Hong-yu is going to present our project "StarEmbed-GPT: Toward a Foundation Model for General-purpose Inference on Variable Stars", at <a href="https://www.openhackathons.org/s/oac-summit">2025 Open Accelerated Computing Summit</a>.
+                </p>
+                <p style="font-size: 1.25em; line-height: 1.7; margin-bottom: 1.5em;">
+                  🎉 <strong>[Sep 2025]</strong>  
+                  <br>Hong-yu gives a talk at <a href="https://www.openskai-conference.org/schedule/talk-titles-and-abstracts/">Open SkAI 2025, Chicago</a>. "StarEmbed-GPT: Toward a foundation model for general-purpose inference on variable stars".
+                </p>
+                
+                <p style="font-size: 1.25em; line-height: 1.7; margin-bottom: 1.5em;">
+                  🎉 <strong>[Sep 2025]</strong>  
+                  <br>
+                  Prof. Adam Miller is invited to give a keynote review: "A Billion Stars and Galaxies – Oh My! AstroAI Needs SkAI" at the
+                  <a href="https://grpworkshop2025.theglobalresearchplatform.net/" >6th Global Research Platform Workshop</a>
+                  , Chicago, IL.
+                </p>
+                
+                <p style="font-size: 1.25em; line-height: 1.7; margin-bottom: 1.5em;">
+                  🎉 <strong>[Sep 2025]</strong> 
+                  <br>
+                  Weijian and Qinjie successfully obtain their PhD degree and graduate from Northwestern University! Congrats!! 🎓🎓🎓
+                </p>
+                
+                <p style="font-size: 1.25em; line-height: 1.7; margin-bottom: 1.5em;">
+                  🎉 <strong>[Aug 2025]</strong>  
+                  <br>
+                  Prof. Adam Miller is invited to give a presentation: "Automating Discovery & Improving Classification With (and Without) Foundation Models"
+                  at Multimessenger Astronomy in the Era of Foundational AI, Vanderbilt University, Nashville, TN
+                </p>
+                
+                <p style="font-size: 1.25em; line-height: 1.7; margin-bottom: 1.5em;">
+                  🎉 <strong>[Jul 2025]</strong>
+                  <br>
+                  Nabeel is invited to sit on an AI-Astro panel at the Rutgers Summer Transients Soiree
+                </p>
+
+                <p style="font-size: 1.25em; line-height: 1.7; margin-bottom: 1.5em;">
+                  🎉 <strong>[May 2025]</strong>
+                  <br>
+                    Weijian is invited to present “StarEmbed: A benchmark for evaluating pre-trained light-curve embeddings in variable star classification” at SkAI’s Works in Progress series.
+                </p>
+                <p style="font-size: 1.25em; line-height: 1.7; margin-bottom: 1.5em;">
+                  🎉 <strong>[May 2025]</strong>
+                  <br>
+                    Nabeel is invited to speak at the Foundation Models for Astronomy conference at the Flatiron Institute’s Center for Computational Astrophysics.
+                </p>
+                <p style="font-size: 1.25em; line-height: 1.7; margin-bottom: 1.5em;">
+                  🎉 <strong>[Jan 2025]</strong>
+                  <br>
+                    Prof. Adam Miller, Prof. Han Liu, and Weijian are invited to present “A Universal Forecaster for Astronomical Light Curves (and Other Out-of-domain Time-Series Data)” at SkAI Hub.
+                </p>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <hr style="margin-top: 1em; margin-bottom: 1em; width: 60%; margin-left: auto; margin-right: auto;">
+
+
+    <section class="section" id="BibTeX">
+      <div class="container is-max-desktop content" style="max-width: 800px; margin: 0 auto;">
+        <h2 class="title is-3 has-text-centered">BibTeX</h2>
+        <div style="position: relative;">
+          <button id="copyBibtexBtn" style="position: absolute; top: 10px; right: 10px; background: #908e94; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; z-index: 10;" onmouseover="this.style.background='#3a1f5f'" onmouseout="this.style.background='#4E2A84'" onclick="copyBibtex()">
+            <i class="fas fa-copy"></i> Copy
+          </button>
+          <pre><code id="bibtexCode">
+            @misc{li2025starembedbenchmarkingtimeseries,
+      title={StarEmbed: Benchmarking Time Series Foundation Models on Astronomical Observations of Variable Stars}, 
+      author={Weijian Li and Hong-Yu Chen and Qinjie Lin and Nabeel Rehemtulla and Ved G. Shah and Dennis Wu and Adam A. Miller and Han Liu},
+      year={2025},
+      eprint={2510.06200},
+      archivePrefix={arXiv},
+      primaryClass={astro-ph.SR},
+      url={https://arxiv.org/abs/2510.06200}, 
+}
+    </code></pre>
+        </div>
+      </div>
+    </section>
+    <!-- Sponsors Section -->
+    <footer style="background-color: #ffffff; margin-top: 3rem;">
+      <div class="container pb-7">
+        <hr class="mt-auto mb-7" />
+        <div class="d-md-flex align-items-center justify-content-between">
+          <p class="mb-2 mb-lg-0" style="">
+        This project is supported by the
+        <a href="https://skai-institute.org/">SkAI Institute</a>,
+        <a href="https://genai.northwestern.edu/index.html">CMFG</a>
+        , and
+        <a href="https://ciera.northwestern.edu/">CIERA
+        </a>
+        at Northwestern University.
           </p>
         </div>
-        <div class="figure-panel diagram-panel">
-          <img src="/static/images/diagram.svg" alt="StarEmbed Diagram" style="width: 100%; height: auto;">
-        </div>
-        <ul class="contrib-list">
-          <li><strong>Benchmarking.</strong> StarEmbed is the first benchmark to test modern time series foundation models (TSFMs) on astronomical data.</li>
-          <li><strong>Open Source.</strong> We publish a comprehensive evaluation framework and a large-scale dataset for benchmarking TSFMs on astronomical data.</li>
-          <li><strong>Multidisciplinary.</strong> This project is a collaboration between the Astronomy and Computer Science departments at Northwestern University, promoting AI4Science in Astronomy.</li>
-        </ul>
       </div>
-    </section>
+    </footer>
 
-    <!-- News -->
-    <section>
-      <div class="wrap-narrow">
-        <hr class="rule">
-        <div class="kicker">News</div>
-        <div>
-          <div class="news-item">
-            <div class="news-date">Jul 2026</div>
-            <div class="news-text">🏆 StarEmbed received an <strong>Outstanding Paper Award</strong> at the ICML 2026 Workshop on AI for Physics (AI4Physics)! Hong-yu and Dongho accepted the award at the ceremony — thank you to the organizers for this honor! 🎉</div>
-          </div>
-          <div class="news-item">
-            <div class="news-date">May 2026</div>
-            <div class="news-text">StarEmbed is accepted to ICML 2026! We will be presenting a poster — everyone is welcome to come chat.</div>
-          </div>
-          <div class="news-item">
-            <div class="news-date">Oct 2025</div>
-            <div class="news-text">StarEmbed I. is released on arXiv!</div>
-          </div>
-          <div class="news-item">
-            <div class="news-date">Oct 2025</div>
-            <div class="news-text">Nabeel presented “StarEmbed: Benchmarking time-series foundation models on unified datasets of variable star light curves” at SkAI’s <a href="https://skai-institute.org/get-involved/events/">Works in Progress series</a>.</div>
-          </div>
-          <div class="news-item">
-            <div class="news-date">Oct 2025</div>
-            <div class="news-text">Hong-yu is going to present our project “StarEmbed-GPT: Toward a Foundation Model for General-purpose Inference on Variable Stars” at the <a href="https://www.openhackathons.org/s/oac-summit">2025 Open Accelerated Computing Summit</a>.</div>
-          </div>
-          <div class="news-item">
-            <div class="news-date">Sep 2025</div>
-            <div class="news-text">Hong-yu gives a talk at <a href="https://www.openskai-conference.org/schedule/talk-titles-and-abstracts/">Open SkAI 2025, Chicago</a>: “StarEmbed-GPT: Toward a foundation model for general-purpose inference on variable stars”.</div>
-          </div>
-          <div class="news-item">
-            <div class="news-date">Sep 2025</div>
-            <div class="news-text">Prof. Adam Miller is invited to give a keynote review, “A Billion Stars and Galaxies – Oh My! AstroAI Needs SkAI”, at the <a href="https://grpworkshop2025.theglobalresearchplatform.net/">6th Global Research Platform Workshop</a>, Chicago, IL.</div>
-          </div>
-          <div class="news-item">
-            <div class="news-date">Sep 2025</div>
-            <div class="news-text">Weijian and Qinjie successfully obtain their PhD degrees and graduate from Northwestern University! Congrats!! 🎓🎓🎓</div>
-          </div>
-          <div class="news-item">
-            <div class="news-date">Aug 2025</div>
-            <div class="news-text">Prof. Adam Miller is invited to present “Automating Discovery &amp; Improving Classification With (and Without) Foundation Models” at Multimessenger Astronomy in the Era of Foundational AI, Vanderbilt University, Nashville, TN.</div>
-          </div>
-          <div class="news-item">
-            <div class="news-date">Jul 2025</div>
-            <div class="news-text">Nabeel is invited to sit on an AI-Astro panel at the Rutgers Summer Transients Soiree.</div>
-          </div>
-          <div class="news-item">
-            <div class="news-date">May 2025</div>
-            <div class="news-text">Weijian is invited to present “StarEmbed: A benchmark for evaluating pre-trained light-curve embeddings in variable star classification” at SkAI’s Works in Progress series.</div>
-          </div>
-          <div class="news-item">
-            <div class="news-date">May 2025</div>
-            <div class="news-text">Nabeel is invited to speak at the Foundation Models for Astronomy conference at the Flatiron Institute’s Center for Computational Astrophysics.</div>
-          </div>
-          <div class="news-item">
-            <div class="news-date">Jan 2025</div>
-            <div class="news-text">Prof. Adam Miller, Prof. Han Liu, and Weijian are invited to present “A Universal Forecaster for Astronomical Light Curves (and Other Out-of-domain Time-Series Data)” at SkAI Hub.</div>
+    <footer class="footer">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This website is website adapted from <a href="https://nerfies.github.io/">Nerfies</a> and <a href="https://mathvista.github.io/">MathVista</a>, licensed under a <a rel="license"
+                                                  href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- BibTeX -->
-    <section id="BibTeX">
-      <div class="wrap-narrow">
-        <hr class="rule">
-        <div class="kicker">BibTeX</div>
-        <div class="bibtex-wrap">
-          <button class="copy-btn" onclick="copyBibtex(this)">Copy</button>
-          <pre class="bibtex" id="bibtexCode">@misc{li2025starembedbenchmarkingtimeseries,
-  title={StarEmbed: Benchmarking Time Series Foundation Models on
-         Astronomical Observations of Variable Stars},
-  author={Weijian Li and Hong-Yu Chen and Qinjie Lin and Nabeel Rehemtulla
-          and Ved G. Shah and Dennis Wu and Adam A. Miller and Han Liu},
-  year={2025},
-  eprint={2510.06200},
-  archivePrefix={arXiv},
-  primaryClass={astro-ph.SR},
-  url={https://arxiv.org/abs/2510.06200},
-}</pre>
-        </div>
-      </div>
-    </section>
-
-    <div id="footer-container"></div>
+    </footer>
 
     <script>
-      function copyBibtex(btn) {
-        navigator.clipboard.writeText(document.getElementById('bibtexCode').textContent).then(function () {
-          btn.textContent = 'Copied';
-          setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+      function copyBibtex() {
+        const bibtexCode = document.getElementById('bibtexCode').textContent;
+        const copyBtn = document.getElementById('copyBibtexBtn');
+        
+        navigator.clipboard.writeText(bibtexCode).then(function() {
+          // Change button text temporarily to show success
+          const originalText = copyBtn.innerHTML;
+          copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+          copyBtn.style.background = '#28a745';
+          
+          // Reset button after 2 seconds
+          setTimeout(function() {
+            copyBtn.innerHTML = originalText;
+            copyBtn.style.background = '#4E2A84';
+          }, 2000);
+        }).catch(function(err) {
+          console.error('Failed to copy: ', err);
+          // Fallback for older browsers
+          const textArea = document.createElement('textarea');
+          textArea.value = bibtexCode;
+          document.body.appendChild(textArea);
+          textArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textArea);
+          
+          // Show success message
+          const originalText = copyBtn.innerHTML;
+          copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+          copyBtn.style.background = '#28a745';
+          
+          setTimeout(function() {
+            copyBtn.innerHTML = originalText;
+            copyBtn.style.background = '#4E2A84';
+          }, 2000);
         });
       }
     </script>
+
   </body>
 </html>
