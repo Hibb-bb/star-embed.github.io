@@ -1,0 +1,314 @@
+{
+  "astromer-1": {
+    "title": "Astromer-1",
+    "tag": "A&A 2023",
+    "report": "astromer-1",
+    "links": [
+      {
+        "href": "https://arxiv.org/abs/2205.01677",
+        "label": "View Paper"
+      },
+      {
+        "href": "https://github.com/astromer-science/main-code",
+        "label": "GitHub Repository"
+      },
+      {
+        "href": "https://www.stellardnn.org/projects/astromer/index.html",
+        "label": "Project Page"
+      }
+    ],
+    "overview": "Astromer-1 is a transformer-based model specifically designed for astronomical time series embeddings. It is pretrained in a self-supervised manner on a large corpus of astronomical time series data (MACHO). It leverages attention mechanisms to capture long-range dependencies in irregularly sampled light curves and handles the unique challenges of astronomical data.",
+    "features": [
+      "<strong>Handles Irregular Sampling:</strong> Designed for astronomical light curves with missing observations/seasonal gaps",
+      "<strong>Domain Specialization:</strong> Designed for light-curve embeddings"
+    ],
+    "details": [
+      [
+        "Architecture",
+        "Transformer"
+      ],
+      [
+        "Input Type",
+        "Multivariate"
+      ],
+      [
+        "Output",
+        "Point Prediction"
+      ],
+      [
+        "Domain",
+        "Light curve"
+      ]
+    ],
+    "umap": "Astromer1.png"
+  },
+  "astromer-2": {
+    "title": "Astromer-2",
+    "tag": "2025",
+    "report": "astromer-2",
+    "links": [
+      {
+        "href": "https://arxiv.org/pdf/2502.02717",
+        "label": "View Paper"
+      },
+      {
+        "href": "https://github.com/astromer-science/main-code",
+        "label": "GitHub Repository"
+      },
+      {
+        "href": "https://www.stellardnn.org/projects/astromer/index.html",
+        "label": "Project Page"
+      }
+    ],
+    "overview": "Astromer-2 is an enhanced version of the transformer-based model specifically designed for astronomical time series analysis. It is pretrained in a self-supervised manner with novel Uncertainty-weighted loss. Instead of generating embeddings using the final encoder layer, it uses weighted aggregation of intermediate attention block outputs. Astromer-2 shows superior performance over Astromer-1 in downstream tasks.",
+    "features": [
+      "<strong>Novel Pretraining:</strong> Pretrained on time series reconstruction task with uncertainty-weighted loss",
+      "<strong>Irregular Sample Modeling:</strong> Uses adapted positional encoder to capture the observation time information on irregular sampling",
+      "<strong>Layer-mixing Embeddings:</strong> Helps the model flexibly incorporate features at different abstraction levels"
+    ],
+    "details": [
+      [
+        "Architecture",
+        "Transformer"
+      ],
+      [
+        "Input Type",
+        "Multi-variate"
+      ],
+      [
+        "Output",
+        "Embeddings"
+      ],
+      [
+        "Domain",
+        "Light curve"
+      ]
+    ],
+    "umap": "Astromer2.png"
+  },
+  "chronos": {
+    "title": "Chronos-Tiny",
+    "tag": "TMLR 2024",
+    "report": "chronos-tiny",
+    "links": [
+      {
+        "href": "https://arxiv.org/abs/2403.07815",
+        "label": "View Paper"
+      },
+      {
+        "href": "https://github.com/amazon-science/chronos-forecasting",
+        "label": "GitHub Repository"
+      },
+      {
+        "href": "https://huggingface.co/amazon/chronos-t5-tiny",
+        "label": "Hugging Face Model"
+      }
+    ],
+    "overview": "Chronos is a foundation model for univariate time series forecasting that leverages transformer architecture trained on a large corpus of time series data. It introduces language-liked tokenization that turns real-valued time series into discrete tokens. Chronos is pretrained via probabilistic forecasting objective. It also utilizes data augmentation techniques such as TSMixup, and Gaussian smoothing kernel to generate synthetic time series data for pretraining.",
+    "features": [
+      "<strong>Foundation Model:</strong> Pre-trained on large-scale univariate time series data",
+      "<strong>Time Series Tokenization:</strong> token-level training and inference",
+      "<strong>Multi-domain:</strong> Pretrained on various time series domains"
+    ],
+    "details": [
+      [
+        "Architecture",
+        "T5 Transformer"
+      ],
+      [
+        "Input Type",
+        "Univariate"
+      ],
+      [
+        "Output",
+        "Target Distribution"
+      ],
+      [
+        "Domain",
+        "General"
+      ],
+      [
+        "Size",
+        "16M"
+      ]
+    ],
+    "umap": "Chronos.png"
+  },
+  "chronos-bolt-tiny": {
+    "title": "Chronos Bolt Tiny",
+    "tag": "Published 2024",
+    "report": "chronos-bolt-tiny",
+    "links": [
+      {
+        "href": "https://aws.amazon.com/blogs/machine-learning/fast-and-accurate-zero-shot-forecasting-with-chronos-bolt-and-autogluon/",
+        "label": "View Project Blog"
+      },
+      {
+        "href": "https://github.com/amazon-science/chronos-forecasting",
+        "label": "GitHub Repository"
+      },
+      {
+        "href": "https://huggingface.co/amazon/chronos-bolt-tiny",
+        "label": "Hugging Face Model"
+      }
+    ],
+    "overview": "Chronos-Bolt is an improved variant of the original Chronos models (from the paper \u201cChronos: Learning the Language of Time Series\u201d). It is designed for time series forecasting using the same discrete-token approach as Chronos (scaling + quantization \u2192 transformer language model). Compared to Chronos, Bolt is optimized for speed and efficiency: It replaces the autoregressive decoding (one token at a time) with a non-autoregressive \u201cparallel\u201d prediction mechanism. This allows Chronos-Bolt to generate full forecast horizons in a single forward pass, making inference orders of magnitude faster.",
+    "features": [
+      "<strong>Efficient Design:</strong> 80x faster than Chronos-Tiny during inference",
+      "<strong>Lightweight:</strong> Smaller model size for edge deployment",
+      "<strong>Fast Inference:</strong> One-shot prediction to replace autoregressive decoding"
+    ],
+    "details": [
+      [
+        "Architecture",
+        "T5 Transformer"
+      ],
+      [
+        "Input Type",
+        "Univariate"
+      ],
+      [
+        "Output",
+        "Target Distribution"
+      ],
+      [
+        "Domain",
+        "General"
+      ],
+      [
+        "Size",
+        "9M"
+      ]
+    ],
+    "umap": "ChronosBolt.png"
+  },
+  "hand-crafted-features": {
+    "title": "Hand-Crafted Features",
+    "tag": "Classic Approach",
+    "report": "hand-crafted-features",
+    "links": [
+      {
+        "href": "../../",
+        "label": "View Project"
+      },
+      {
+        "href": "../../",
+        "label": "Project Repository"
+      },
+      {
+        "href": "../../",
+        "label": "Download Data"
+      }
+    ],
+    "overview": null,
+    "features": [
+      "<strong>Statistical Features:</strong> Mean, variance, skewness, kurtosis, and higher-order moments",
+      "<strong>Frequency Domain:</strong> Power spectral density, dominant frequencies, and harmonics",
+      "<strong>Time Domain:</strong> Autocorrelation, periodicity measures, and trend analysis",
+      "<strong>Astronomical Specific:</strong> Light curve morphology and variability indices"
+    ],
+    "details": [
+      [
+        "Approach",
+        "Feature Engineering"
+      ],
+      [
+        "Input Type",
+        "Light Curves"
+      ],
+      [
+        "Output",
+        "Features"
+      ],
+      [
+        "Domain",
+        "Astronomy"
+      ],
+      [
+        "Method",
+        "Traditional"
+      ],
+      [
+        "Interpretability",
+        "High"
+      ]
+    ],
+    "umap": "hf.png"
+  },
+  "moirai-small": {
+    "title": "MOIRAI-Small",
+    "tag": "ICML 2024",
+    "report": "moirai-small",
+    "links": [
+      {
+        "href": "https://arxiv.org/abs/2402.02592",
+        "label": "View Paper"
+      },
+      {
+        "href": "https://github.com/SalesforceAIResearch/uni2ts",
+        "label": "GitHub Repository"
+      },
+      {
+        "href": "https://huggingface.co/Salesforce/moirai-1.0-R-small",
+        "label": "Hugging Face Model"
+      }
+    ],
+    "overview": "MOIRAI is a foundation model for time series forecasting that leverages transformer architecture. It can handle arbitrary number of covariates via its unique any-variate encoding and any-variate attention mechanism. MOIRAI is trained on probabilistic forecasting objective, with the target distribution being a mixture of Gaussian, T-student, log-normal distributions.",
+    "features": [
+      "<strong>Any-variate Encoding:</strong> Concatenate all covariates into a single univariate time series",
+      "<strong>Multi-variate Foundation Model:</strong> Pre-trained on large-scale time series data with various number of covariates",
+      "<strong>Zero-Shot Performance:</strong> Outperforms domain-specific baselines even in zero-shot settings"
+    ],
+    "details": [
+      [
+        "Architecture",
+        "Transformer"
+      ],
+      [
+        "Input Type",
+        "Multi-variate"
+      ],
+      [
+        "Output",
+        "Target Distribution"
+      ],
+      [
+        "Domain",
+        "General"
+      ],
+      [
+        "Size",
+        "14M"
+      ]
+    ],
+    "umap": "Morai-small.png"
+  },
+  "random-embeddings": {
+    "title": "Random Embeddings",
+    "tag": "Control Baseline",
+    "report": "random-embeddings",
+    "links": [
+      {
+        "href": "../../",
+        "label": "View Project"
+      },
+      {
+        "href": "../../",
+        "label": "Project Repository"
+      },
+      {
+        "href": "../../",
+        "label": "Download Data"
+      }
+    ],
+    "overview": null,
+    "features": [],
+    "details": [
+      [
+        "Distribution",
+        "Uniform"
+      ]
+    ],
+    "umap": "random.png"
+  }
+}

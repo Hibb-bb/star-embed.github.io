@@ -1,28 +1,25 @@
-// Header Loader Script
-// This script loads the header.html file into any element with id="header-container"
+// Injects the shared site nav (header.html) into #header-container and the
+// shared footer (footer.html) into #footer-container. Paths are root-absolute
+// so pages at any depth can use them. Set data-nav on <body> (e.g.
+// <body data-nav="leaderboard">) to highlight the current nav link.
+document.addEventListener('DOMContentLoaded', function () {
+  function inject(url, containerId, after) {
+    var container = document.getElementById(containerId);
+    if (!container) return;
+    fetch(url)
+      .then(function (response) { return response.text(); })
+      .then(function (html) {
+        container.innerHTML = html;
+        if (after) after(container);
+      })
+      .catch(function (error) { console.error('Error loading ' + url + ':', error); });
+  }
 
-document.addEventListener('DOMContentLoaded', function() {
-    // Load header into the header container
-    // Calculate the path to header.html based on current location
-    const currentPath = window.location.pathname;
-    let headerPath = '/header.html';
-    
-    // If we're in a subdirectory, adjust the path
-    if (currentPath.includes('/static/')) {
-        headerPath = '/header.html';
-    } else if (currentPath.includes('/')) {
-        headerPath = '/header.html';
-    }
-    
-    fetch(headerPath)
-        .then(response => response.text())
-        .then(data => {
-            const headerContainer = document.getElementById('header-container');
-            if (headerContainer) {
-                headerContainer.innerHTML = data;
-            }
-        })
-        .catch(error => {
-            console.error('Error loading header:', error);
-        });
+  inject('/header.html', 'header-container', function () {
+    var current = document.body.getAttribute('data-nav');
+    if (!current) return;
+    var link = document.querySelector('.site-nav a[data-nav="' + current + '"]');
+    if (link) link.classList.add('active');
+  });
+  inject('/footer.html', 'footer-container');
 });
