@@ -5,267 +5,97 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Interactive Embedding Explorer - StarEmbed</title>
     <meta name="description" content="Explore StarEmbed embeddings interactively in a 2D visualization">
-    
+
     <!-- Icon -->
     <link rel="icon" href="/static/images/star_logos/milky2.jpg">
-    
+
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- CSS -->
     <link rel="stylesheet" href="/static/css/bulma.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
     <link rel="stylesheet" href="/static/css/index.css">
-    
-    <!-- Scripts -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    
+
+    <script src="/static/js/header-loader.js"></script>
+
     <style>
-      body {
+      html, body {
         margin: 0;
         padding: 0;
-        background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
-      }
-      
-      .page-header {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 2.5rem 0 2rem 0;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        position: relative;
-      }
-      
-      .page-header::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="stars" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="white" opacity="0.3"/><circle cx="50" cy="50" r="1.5" fill="white" opacity="0.4"/><circle cx="80" cy="30" r="1" fill="white" opacity="0.3"/><circle cx="30" cy="70" r="1" fill="white" opacity="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23stars)"/></svg>');
-        opacity: 0.3;
-        pointer-events: none;
-      }
-      
-      .page-title {
-        text-align: center;
-        margin-bottom: 0.5rem;
-        position: relative;
-        z-index: 1;
-      }
-      
-      .page-title h1 {
-        font-size: 2.5rem;
-        font-weight: 700;
-        color: #ffffff;
-        margin: 0;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-      }
-      
-      .page-description {
-        text-align: center;
-        color: #f0f0f0;
-        font-size: 1.125rem;
-        max-width: 800px;
-        margin: 0 auto 0 auto;
-        padding: 0 1rem;
-        line-height: 1.7;
-        position: relative;
-        z-index: 1;
-      }
-      
-      .iframe-container {
-        width: 100%;
-        height: calc(100vh - 340px);
-        min-height: 600px;
-        border: none;
-        margin: 0;
-        padding: 0;
-        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
-        position: relative;
         background: #ffffff;
       }
-      
+
+      .viewer-intro {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 1.25rem 1rem 1rem 1rem;
+        text-align: center;
+      }
+
+      .viewer-intro h1 {
+        font-family: 'Inter', 'Noto Sans', sans-serif;
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #2c2c2c;
+        margin: 0 0 0.4rem 0;
+      }
+
+      .viewer-intro p {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #555;
+        margin: 0;
+      }
+
+      .viewer-intro .hint {
+        font-size: 0.85rem;
+        color: #888;
+        margin-top: 0.35rem;
+      }
+
+      .iframe-container {
+        width: 100%;
+        height: calc(100vh - 120px);
+        min-height: 640px;
+        border-top: 3px solid #4E2A84;
+        background: #ffffff;
+      }
+
       iframe {
         width: 100%;
         height: 100%;
         border: none;
         display: block;
       }
-      
-      /* Custom styling for the embedding viewer inside iframe */
-      .iframe-container::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
-        background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #667eea 100%);
-        z-index: 10;
-      }
-      
+
       @media (max-width: 768px) {
-        .page-title h1 {
-          font-size: 1.75rem;
-        }
-        
-        .page-description {
-          font-size: 1rem;
-        }
-        
-        .iframe-container {
-          height: calc(100vh - 360px);
-          min-height: 500px;
-        }
+        .viewer-intro h1 { font-size: 1.25rem; }
+        .iframe-container { min-height: 520px; }
       }
     </style>
-    
-    <!-- Add custom styling to the iframe content -->
-    <script>
-      window.addEventListener('load', function() {
-        const iframe = document.querySelector('iframe');
-        
-        // Try to inject custom styles into the iframe
-        iframe.addEventListener('load', function() {
-          try {
-            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
-            const style = iframeDoc.createElement('style');
-            style.textContent = `
-              /* Custom theme for embedding viewer */
-              body {
-                background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%) !important;
-              }
-              
-              /* Style the canvas/visualization */
-              canvas {
-                border-radius: 8px;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-              }
-              
-              /* Style any buttons or controls */
-              button {
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
-                color: white !important;
-                border: none !important;
-                border-radius: 6px !important;
-                padding: 8px 16px !important;
-                font-weight: 500 !important;
-                cursor: pointer !important;
-                transition: all 0.3s ease !important;
-              }
-              
-              button:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4) !important;
-              }
-              
-              /* Style input fields */
-              input[type="text"],
-              input[type="search"] {
-                border: 2px solid #e0e0e0 !important;
-                border-radius: 6px !important;
-                padding: 8px 12px !important;
-                transition: border-color 0.3s ease !important;
-              }
-              
-              input[type="text"]:focus,
-              input[type="search"]:focus {
-                border-color: #667eea !important;
-                outline: none !important;
-                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
-              }
-              
-              /* Style any panels or sidebars */
-              .panel, .sidebar, aside {
-                background: white !important;
-                border-radius: 8px !important;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
-              }
-            `;
-            iframeDoc.head.appendChild(style);
-          } catch (e) {
-            // Cross-origin restrictions may prevent this
-            console.log('Unable to style iframe content due to cross-origin restrictions');
-          }
-        });
-      });
-    </script>
   </head>
   <body>
-    <!-- Northwestern-style header with purple background -->
-    <div style='background-color: #4E2A84; padding-top:1.2em; padding-bottom:1.2em; margin-bottom:0.5em'>
-      <div class="header-container">
-        <a href="https://www.northwestern.edu/" target="_blank" style="color: white; text-decoration: none; display: flex; align-items: center; gap: 10px;">
-          <span style="font-family: 'Noto Serif', serif; font-size: 30px; font-weight: 600;">Northwestern University</span>
-        </a>
-      </div>
+    <div id="header-container"></div>
+
+    <div class="viewer-intro">
+      <h1>Interactive Embedding Explorer</h1>
+      <p>
+        Explore StarEmbed embeddings of Chronos-Tiny, colored by variable-star class.
+        Click and drag to navigate, zoom to examine clusters, and select regions to
+        filter the class distribution and period histograms.
+      </p>
+      <p class="hint">Recommended browsers: Chrome, Arc, Safari</p>
     </div>
 
-    <!-- Main Navigation --> 
-    <header style="background-color: #ffffff; padding: 1.5rem 0;">
-      <nav class="navbar navbar-light">
-        <div class="header-container d-flex flex-row align-items-center">
-        <div class="navbar-brand logo-container">
-          <a href="https://www.northwestern.edu/" target="_blank" class="logo-link">
-              <img class="nav_logo2" src="/static/images/logos/nu.png" alt="Northwestern University">
-          </a>
-          <a href="https://skai-institute.org/" target="_blank" class="logo-link">
-            <img class="nav_logo2" src="/static/images/logos/skai.png" alt="SkAI">
-          </a>
-          <a href="https://ciera.northwestern.edu/" target="_blank" class="logo-link">
-            <img class="nav_logo2" src="/static/images/logos/ciera_logo.png" alt="CIERA">
-          </a>
-          <a href="https://genai.northwestern.edu/" target="_blank" class="logo-link">
-            <img class="nav_logo2" src="/static/images/logos/cmfg.png" alt="CMFG">
-          </a>
-        </div>
-          <div class="ms-auto">
-            <ul class="navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link" href="index.html">Home</a>
-            </li>
-              <li class="nav-item">
-                <a class="nav-link" href="leaderboard.html">Leaderboard</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="datasets.html">Datasets</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="https://arxiv.org/abs/2406.12345" target="_blank">Paper</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="interactive.html">Interactive</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </nav>
-    </header>
-    
-    <!-- Page Header -->
-    <div class="container">
-<div style="text-align: center;">
-  Explore and visualize StarEmbed embeddings of Chronos-Tiny in an interactive space.
-  Click and drag to navigate, zoom to examine clusters, and discover patterns in astronomical embeddings.
-  (Recommended browser: Chrome, Arc, Safari)
-</div>
-      </div>
-
-        <!-- <div class="page-header">
-      <div class="container">
-        <div class="page-description">
-          Explore and visualize StarEmbed embeddings of Chronos-Tiny in an interactive space. Click and drag to navigate, zoom to examine clusters, and discover patterns in astronomical embeddings. 
-          (Recommended browser: Google Chrome, Arc, Safari)
-        </div>
-      </div>
-    </div> -->
-    
-  <!-- Embedding Viewer -->
-  <div class="iframe-container">
-    <iframe src="/static/embedding_vis/viewer.html" title="StarEmbed Interactive Embedding Visualization"></iframe>
-  </div>
+    <!-- Embedding Viewer: the URL fragment is an Embedding Atlas view state
+         (gzip+base64 JSON) that opens the viewer colored by class_name with
+         the default sidebar charts. To change the default view: open
+         viewer.html directly, arrange it as desired, and copy the resulting
+         location.hash here. -->
+    <div class="iframe-container">
+      <iframe src="/static/embedding_vis/viewer.html#?H4sIAAAAAAAAE6WVXU/bMBSG/8p0rt0uCW3zcTcBAzbooB+s24QqNz5NvSZ2sJ0SVuW/Tym0hIxMVbmyZPk9z3ss+z1rWKHSXAoIwGp7bQsIGJ6gNjRJIbBdv+d1HKdnt3tdj8CK4wMEa9AL+XCazJAxLiIIjMqQbDZHdBYjBHMa6+edIWc4o2p7yGBuBigYKlQagnVBQGOMoUF2TA1GUj0eyzhLSkNhTLWeCpogEMAt7pbjw5VkCAGkkgujgUDCBU+y5ASF5ubxNE8/09BIBYFFINOoTqhaPmlEFscFgTSWRkPwaw2cQQCXc/QWrmr96KtVX23uwJR9QJ8myD4MNw65FCVLpxiWdxDKJJUChYEAdgcuuTZAIFUy3XRXFOQZcUM/DZJPi87x3Gp1lhXEqy7fKn4sM2GuY1ktDHOOMXutrsD6o/HV97Ezup0Mri4uK7AUFZesAXTOtZGRoslboJ1yxsXGEQSOVUGe2Tz9OrTzRJ1/89wKMkYRmcU0OgRa0TZgx6Z1uRy0OouunmXZv1j1Dqxqxuov9/HclWfT29XvbzcVLF1F04RGh7VbFTeA44vJ2cQRIp9LZ2beAB/UcFXcALbFxD86uVJjzcb8/g0wKvW+rrcFGgxg/4FZ0Sm2luFAJw0G3tX9tkCDgeG8fzrOR31hzn7+9GsGGMaGTs3hN1At0GDgzx/Xz5e9jjy5dd1Jg4GDb6BaoGbg7ikwh4Ya3Oh2YdzaToRyTaV6OlNu5BD4bdezPLtnuZ7t9ayjLoFHCLy2Zdm+7bud3pHv+U6PgA5p2YfVttwj1/Ydy3e6vtu1vG5BQFER4S5gdwlei+xgDdxgUmb63ctIuVbIePjk+tddQeopXI6y15UJYJ5SwZDtpliKKkRhaLQdbAWpB2ywhpnK9GJbIx+WHY0e000SyQgKUg/I/0u4QKpKVS3f9lTV4mlPVS1b9lTVgmFPVe0376mqfcE9VbV/s6/DV2/8Y4wRCvbyYpBdbN9bURR/AbYuutJICQAA" title="StarEmbed Interactive Embedding Visualization"></iframe>
+    </div>
   </body>
 </html>
-
