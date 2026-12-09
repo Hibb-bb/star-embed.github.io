@@ -34,22 +34,86 @@ def adapt_native(report):
     return report
 
 
-def adapt_benchmark_report(report):
-    """Adapter for the benchmark codebase's full JSON report format.
+# Benchmark full-report format (results.schema.json, schema_version 1.0):
+# evaluation key -> (website section, website key)
+EVALUATOR_MAP = {
+    "classification.mlp": ("classification", "mlp"),
+    "classification.knn": ("classification", "knn"),
+    "classification.logistic": ("classification", "logistic"),
+    "classification.random-forest": ("classification", "rf"),
+    "classification.rf": ("classification", "rf"),
+    "clustering.kmeans": ("clustering", "kmeans"),
+    "clustering.ward": ("clustering", "ward"),
+    # "ood.*" evaluations exist in reports but have no leaderboard column yet.
+}
+# report metric name -> (website metric name, display format)
+CLASSIFICATION_METRIC_MAP = {
+    "accuracy": ("accuracy", "pct1"),
+    "macro_recall": ("recall", "pct1"),
+    "macro_precision": ("precision", "pct1"),
+    "macro_f1": ("f1", "pct1"),
+}
+CLUSTERING_METRIC_MAP = {
+    "nmi": ("nmi", "frac4"),
+    "ari": ("ari", "frac4"),
+    "matched_f1": ("f1", "pct2"),
+}
 
-    TODO: implement once the report format is finalized. Map the full
-    report onto the website schema:
-        {
-          "info": {"name", "size", "date", "type", "link"?, "order"?},
-          "clustering": {"kmeans": {nmi, ari, f1}, "ward": {...}},
-          "classification": {"mlp": {accuracy, recall, precision, f1},
-                              "knn": ..., "logistic": ..., "rf": ...}
-        }
+
+def _fmt(x, kind):
+    if x is None:
+        return "-"
+    if kind == "frac4":
+        return f"{x:.4f}"
+    if kind == "pct1":
+        return f"{100 * x:.1f}"
+    return f"{100 * x:.2f}"  # pct2
+
+
+def adapt_benchmark_report(report):
+    """Map the benchmark codebase's full result JSON onto the website schema.
+
+    Uses the test-split means when use_test is true, validation otherwise.
+    Evaluations the report lacks render as "-". The report may carry an
+    optional "site_info" object (size, date, type, link, order, name) that
+    overrides the defaults derived from "model".
     """
-    raise ValueError(
-        "benchmark full-report format not implemented yet; "
-        f"got top-level keys {sorted(report.keys())}"
-    )
+    if report.get("schema_version") != "1.0" or "evaluations" not in report:
+        raise ValueError(
+            f"unrecognized report format (top-level keys {sorted(report.keys())})"
+        )
+    if report.get("status") not in ("completed", "partial"):
+        raise ValueError(f"run status is {report.get('status')!r}; not publishable")
+
+    split = "test" if report.get("use_test") else "validation"
+    model = report.get("model", {})
+    name = model.get("name", "unnamed")
+    if model.get("version"):
+        name = f"{name} ({model['version']})"
+
+    entry = {
+        "info": {"name": name, "size": "-", "date": "-", "type": "tsfm"},
+        "clustering": {m: {"nmi": "-", "ari": "-", "f1": "-"} for m in CLUSTERING_METHODS},
+        "classification": {
+            c: {m: "-" for m in CLASSIFIER_METRICS} for c in CLASSIFIERS
+        },
+    }
+    entry["info"].update(report.get("site_info", {}))
+
+    for key, (section, site_key) in EVALUATOR_MAP.items():
+        evaluation = report["evaluations"].get(key)
+        if not evaluation or evaluation.get("status") != "completed":
+            continue
+        metric_map = (
+            CLUSTERING_METRIC_MAP if section == "clustering" else CLASSIFICATION_METRIC_MAP
+        )
+        split_metrics = evaluation.get("metrics", {}).get(split, {})
+        for report_metric, (site_metric, kind) in metric_map.items():
+            value = split_metrics.get(report_metric, {}).get("mean")
+            if value is not None:
+                entry[section][site_key][site_metric] = _fmt(value, kind)
+
+    return entry
 
 
 def adapt(report):
@@ -80,12 +144,17 @@ def validate(entry, path):
     return not errors
 
 
-def main():
-    report_paths = sorted(REPORTS_DIR.glob("*.json"))
+def main(argv):
+    dry_run = "--dry-run" in argv
+    extra_paths = [Path(a) for a in argv if not a.startswith("--")]
+    report_paths = sorted(REPORTS_DIR.glob("*.json")) + extra_paths
     if not report_paths:
         sys.exit(f"no report files found in {REPORTS_DIR}")
 
-    entries, ok = [], True
+    # One leaderboard row per model name; among duplicates the report with
+    # the latest finished_at wins (native-schema files carry no timestamp
+    # and sort first, so a fresh benchmark report replaces a curated row).
+    by_name, ok = {}, True
     for path in report_paths:
         try:
             report = json.loads(path.read_text())
@@ -94,18 +163,27 @@ def main():
             print(f"{path.name}: {e}", file=sys.stderr)
             ok = False
             continue
-        if validate(entry, path):
-            entries.append(entry)
-        else:
+        if not validate(entry, path):
             ok = False
+            continue
+        name = entry["info"]["name"]
+        stamp = report.get("finished_at", "")
+        if name not in by_name or stamp >= by_name[name][0]:
+            by_name[name] = (stamp, entry)
 
     if not ok:
         sys.exit("leaderboard build failed; leaderboard_data.json left unchanged")
 
+    entries = [entry for _, entry in by_name.values()]
     entries.sort(key=lambda e: (e["info"].get("order", DEFAULT_ORDER), e["info"]["name"].lower()))
-    OUT_PATH.write_text(json.dumps({"leaderboardData": entries}, indent=2) + "\n")
-    print(f"wrote {OUT_PATH.relative_to(ROOT)} with {len(entries)} models")
+    payload = json.dumps({"leaderboardData": entries}, indent=2) + "\n"
+    if dry_run:
+        print(payload)
+        print(f"dry run: {len(entries)} models, output not written", file=sys.stderr)
+    else:
+        OUT_PATH.write_text(payload)
+        print(f"wrote {OUT_PATH.relative_to(ROOT)} with {len(entries)} models")
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

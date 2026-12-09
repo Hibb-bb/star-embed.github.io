@@ -133,15 +133,17 @@ function loadTableData() {
       const [method, metricName] = metric.split('_');
       const values = data.map(row => {
         const value = row.clustering[method][metricName];
-        return value === '' ? null : parseFloat(value);
+        const parsed = parseFloat(value);
+        return value === '' || isNaN(parsed) ? null : parsed;
       }).filter(v => v !== null);
       
       if (values.length > 0) {
         const sortedValues = [...new Set(values)].sort((a, b) => b - a);
         scores[metric] = data.map(row => {
           const value = row.clustering[method][metricName];
-          if (value === '' || value === null) return -1;
-          return sortedValues.indexOf(parseFloat(value));
+          const parsed = parseFloat(value);
+          if (value === '' || value === null || isNaN(parsed)) return -1;
+          return sortedValues.indexOf(parsed);
         });
       } else {
         scores[metric] = data.map(() => -1);
@@ -162,15 +164,17 @@ function loadTableData() {
       const [method, metricName] = metric.split('_');
       const values = data.map(row => {
         const value = row.classification[method][metricName];
-        return value === '' ? null : parseFloat(value);
+        const parsed = parseFloat(value);
+        return value === '' || isNaN(parsed) ? null : parsed;
       }).filter(v => v !== null);
       
       if (values.length > 0) {
         const sortedValues = [...new Set(values)].sort((a, b) => b - a);
         scores[metric] = data.map(row => {
           const value = row.classification[method][metricName];
-          if (value === '' || value === null) return -1;
-          return sortedValues.indexOf(parseFloat(value));
+          const parsed = parseFloat(value);
+          if (value === '' || value === null || isNaN(parsed)) return -1;
+          return sortedValues.indexOf(parsed);
         });
       } else {
         scores[metric] = data.map(() => -1);

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:starembed:results:1.0",
+  "title": "StarEmbed v0.1 result",
+  "type": "object",
+  "required": ["schema_version", "protocol_version", "run_id", "dataset", "use_test", "model", "status", "evaluations", "summary", "versions"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "protocol_version": {"type": "string"},
+    "run_id": {"type": "string", "minLength": 1},
+    "dataset": {"const": "ztf40k"},
+    "use_test": {"type": "boolean"},
+    "status": {"enum": ["running", "completed", "partial", "failed", "planned"]},
+    "model": {"type": "object", "required": ["name", "version"], "properties": {"name": {"type": "string"}, "version": {"type": "string"}}},
+    "versions": {"type": "object"},
+    "summary": {"type": "object", "required": ["requested", "completed", "skipped", "failed", "planned"]},
+    "evaluations": {"type": "object", "additionalProperties": {"$ref": "#/$defs/evaluation"}}
+  },
+  "$defs": {
+    "metric": {"type": "object", "required": ["mean", "std", "n", "std_ddof", "std_reason"], "properties": {
+      "mean": {"type": ["number", "null"]}, "std": {"type": ["number", "null"], "minimum": 0}, "n": {"type": "integer", "minimum": 0}, "std_ddof": {"const": 0}, "std_reason": {"type": ["string", "null"]}
+    }},
+    "evaluation": {"type": "object", "required": ["status", "reason", "metrics", "runs", "artifacts"], "properties": {
+      "status": {"enum": ["running", "completed", "failed", "skipped", "planned"]},
+      "reason": {"type": ["string", "null"]},
+      "metrics": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"$ref": "#/$defs/metric"}}},
+      "runs": {"type": "array"}, "artifacts": {"type": "array", "items": {"type": "string"}},
+      "comparison": {"type": "object", "required": ["status", "reason", "reference"]}
+    }}
+  }
+}
